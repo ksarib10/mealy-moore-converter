@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulation</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    background:
+    radial-gradient(circle at top left,#312e81,#0f172a 40%),
+    radial-gradient(circle at bottom right,#1e3a8a,#020617 60%);
+}
+
+.glass{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+</style>
+
+</head>
+
+<body class="min-h-screen text-white">
+
+<div class="max-w-6xl mx-auto p-10">
+
+    <a href="javascript:history.back()"
+       class="text-indigo-300">
+
+        ← Back to Results
+
+    </a>
+
+    <h1 class="text-5xl font-bold mt-5">
+        Machine Simulation
+    </h1>
+
+    <p class="text-slate-300 mt-4">
+        Enter an input string and observe state transitions.
+    </p>
+
+    <div class="glass rounded-3xl p-8 mt-10">
+
+        <form
+            action="/run_simulation"
+            method="POST">
+
+            <input
+                type="text"
+                name="input_string"
+                placeholder="Example: 010101"
+                required
+                class="w-full p-4 rounded-xl bg-slate-900">
+
+            <button
+                class="mt-5 bg-green-600 hover:bg-green-500 px-8 py-3 rounded-xl">
+
+                Run Simulation
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if result %}
+
+    <div class="glass rounded-3xl p-8 mt-10">
+
+        <h2 class="text-3xl font-bold mb-6">
+            Simulation Steps
+        </h2>
+
+        <table class="w-full text-center">
+
+            <thead>
+
+            <tr class="border-b border-slate-600">
+
+                <th class="p-3">Current</th>
+                <th class="p-3">Input</th>
+                <th class="p-3">Output</th>
+                <th class="p-3">Next</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for step in result.steps %}
+
+            <tr>
+
+                <td class="p-3">
+                    {{ step.current }}
+                </td>
+
+                <td class="p-3">
+                    {{ step.input }}
+                </td>
+
+                <td class="p-3">
+                    {{ step.output }}
+                </td>
+
+                <td class="p-3">
+                    {{ step.next }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="glass rounded-3xl p-8 mt-10">
+
+        <h2 class="text-3xl font-bold">
+            Final Output String
+        </h2>
+
+        <p class="text-5xl mt-5 text-cyan-300 font-bold">
+
+            {{ result.output_string }}
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Conversion Result</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    background:
+    radial-gradient(circle at top left,#312e81,#0f172a 40%),
+    radial-gradient(circle at bottom right,#1e3a8a,#020617 60%);
+}
+
+.glass{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+</style>
+
+</head>
+
+<body class="min-h-screen text-white">
+
+    <div class="max-w-7xl mx-auto p-8">
+
+        <a href="/manual"
+        class="text-indigo-300 hover:text-indigo-200">
+
+            ← Back to Manual Input
+
+        </a>
+
+        <h1 class="text-5xl font-bold mt-6">
+            Conversion Result
+        </h1>
+
+        <p class="text-slate-300 mt-3">
+            Equivalent Moore Machine generated successfully.
+        </p>
+
+        <div class="glass rounded-3xl p-8 mt-10">
+
+        <h2 class="text-3xl font-bold mb-6">
+            Mealy Machine Diagram
+        </h2>
+
+        <img
+            src="/generated/mealy_diagram.png"
+            class="rounded-xl bg-white p-4 w-full">
+
+    </div>
+
+
+    <div class="glass rounded-3xl p-8 mt-10">
+
+        <h2 class="text-3xl font-bold mb-6">
+            Moore Machine Diagram
+        </h2>
+
+        <img
+            src="/generated/moore_diagram.png"
+            class="rounded-xl bg-white p-4 w-full">
+
+    </div>
+
+    <div class="mt-8">
+
+        <a href="/simulation">
+
+            <button
+                class="bg-green-600 hover:bg-green-500 px-8 py-4 rounded-2xl text-lg font-semibold">
+
+                Run Simulation
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+
+        <div class="glass rounded-3xl p-6">
+
+            <h3 class="text-xl font-bold">
+                Mealy Transitions
+            </h3>
+
+            <p class="text-4xl mt-4 text-cyan-300">
+                {{ mealy_transitions|length }}
+            </p>
+
+        </div>
+
+        <div class="glass rounded-3xl p-6">
+
+            <h3 class="text-xl font-bold">
+                Moore States
+            </h3>
+
+            <p class="text-4xl mt-4 text-indigo-300">
+                {{ moore_states|length }}
+            </p>
+
+        </div>
+
+        <div class="glass rounded-3xl p-6">
+
+            <h3 class="text-xl font-bold">
+                Moore Transitions
+            </h3>
+
+            <p class="text-4xl mt-4 text-green-300">
+                {{ moore_transitions|length }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="glass rounded-3xl p-8 mt-10">
+
+        <h2 class="text-3xl font-bold mb-5">
+            Original Mealy Machine
+        </h2>
+
+        <table class="w-full text-center">
+
+            <thead>
+
+            <tr class="border-b border-slate-600">
+
+                <th class="p-3">Current</th>
+                <th class="p-3">Input</th>
+                <th class="p-3">Next</th>
+                <th class="p-3">Output</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for row in mealy_transitions %}
+
+            <tr>
+
+                <td class="p-3">{{ row.current }}</td>
+                <td class="p-3">{{ row.input }}</td>
+                <td class="p-3">{{ row.next }}</td>
+                <td class="p-3">{{ row.output }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="glass rounded-3xl p-8 mt-10">
+
+        <h2 class="text-3xl font-bold mb-5">
+            Generated Moore States
+        </h2>
+
+        <table class="w-full text-center">
+
+            <thead>
+
+            <tr class="border-b border-slate-600">
+
+                <th class="p-3">State</th>
+                <th class="p-3">Output</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for state, output in moore_states.items() %}
+
+            <tr>
+
+                <td class="p-3">{{ state }}</td>
+                <td class="p-3">{{ output }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="glass rounded-3xl p-8 mt-10 mb-10">
+
+        <h2 class="text-3xl font-bold mb-5">
+            Generated Moore Transitions
+        </h2>
+
+        <table class="w-full text-center">
+
+            <thead>
+
+            <tr class="border-b border-slate-600">
+
+                <th class="p-3">Current</th>
+                <th class="p-3">Input</th>
+                <th class="p-3">Next</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for row in moore_transitions %}
+
+            <tr>
+
+                <td class="p-3">{{ row.current }}</td>
+                <td class="p-3">{{ row.input }}</td>
+                <td class="p-3">{{ row.next }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html> 

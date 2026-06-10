@@ -1,0 +1,38 @@
+[
+    {
+        "current": "q0",
+        "input": "0",
+        "next": "q1",
+        "output": "0"
+    },
+    {
+        "current": "q0",
+        "input": "1",
+        "next": "q2",
+        "output": "0"
+    },
+    {
+        "current": "q1",
+        "input": "0",
+        "next": "q1",
+        "output": "0"
+    },
+    {
+        "current": "q1",
+        "input": "1",
+        "next": "q2",
+        "output": "1"
+    },
+    {
+        "current": "q2",
+        "input": "0",
+        "next": "q1",
+        "output": "1"
+    },
+    {
+        "current": "q2",
+        "input": "1",
+        "next": "q2",
+        "output": "0"
+    }
+]

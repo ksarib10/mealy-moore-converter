@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manual Input</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+
+        body{
+            background:
+            radial-gradient(circle at top left,#312e81,#0f172a 40%),
+            radial-gradient(circle at bottom right,#1e3a8a,#020617 60%);
+        }
+
+        .glass{
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(18px);
+            border:1px solid rgba(255,255,255,0.15);
+        }
+
+    </style>
+
+</head>
+
+<body class="min-h-screen text-white">
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <a href="/"
+        onclick="return confirmHome()"
+        class="text-indigo-300 hover:text-indigo-200">
+
+            ← Home
+
+    </a>
+
+    <h1 class="text-5xl font-bold mt-5">
+        Manual Mealy Machine Input
+    </h1>
+
+    <p class="text-slate-300 mt-3">
+        Enter transition information manually.
+    </p>
+
+    <form action="/convert" method="POST">
+
+        <div class="glass rounded-3xl p-8 mt-10 overflow-x-auto">
+
+            <table class="w-full text-center" id="transitionTable">
+
+                <thead>
+
+                <tr class="border-b border-slate-600">
+
+                    <th class="p-4">Current State</th>
+                    <th class="p-4">Input</th>
+                    <th class="p-4">Next State</th>
+                    <th class="p-4">Output</th>
+                    <th class="p-4">Action</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+
+                <tr>
+
+                    <td class="p-2">
+                        <input
+                                name="current_state[]"
+                                class="w-full rounded-lg bg-slate-800 p-3"
+                                required>
+                    </td>
+
+                    <td class="p-2">
+                        <input
+                                name="input_symbol[]"
+                                class="w-full rounded-lg bg-slate-800 p-3"
+                                required>
+                    </td>
+
+                    <td class="p-2">
+                        <input
+                                name="next_state[]"
+                                class="w-full rounded-lg bg-slate-800 p-3"
+                                required>
+                    </td>
+
+                    <td class="p-2">
+                        <input
+                                name="output_symbol[]"
+                                class="w-full rounded-lg bg-slate-800 p-3"
+                                required>
+                    </td>
+
+                    <td>
+                        <button
+                                type="button"
+                                onclick="removeRow(this)"
+                                class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-500">
+
+                            Delete
+
+                        </button>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="flex gap-4 mt-8">
+
+                <button
+                        type="button"
+                        onclick="addRow()"
+                        class="bg-indigo-600 px-6 py-3 rounded-xl hover:bg-indigo-500">
+
+                    Add Row
+
+                </button>
+
+                <button
+                        type="submit"
+                        class="bg-green-600 px-6 py-3 rounded-xl hover:bg-green-500">
+
+                    Convert Machine
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+function addRow(){
+
+    const body = document.getElementById("tableBody");
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td class="p-2">
+            <input name="current_state[]" class="w-full rounded-lg bg-slate-800 p-3" required>
+        </td>
+
+        <td class="p-2">
+            <input name="input_symbol[]" class="w-full rounded-lg bg-slate-800 p-3" required>
+        </td>
+
+        <td class="p-2">
+            <input name="next_state[]" class="w-full rounded-lg bg-slate-800 p-3" required>
+        </td>
+
+        <td class="p-2">
+            <input name="output_symbol[]" class="w-full rounded-lg bg-slate-800 p-3" required>
+        </td>
+
+        <td>
+            <button
+                type="button"
+                onclick="removeRow(this)"
+                class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-500">
+
+                Delete
+
+            </button>
+        </td>
+    `;
+
+    body.appendChild(row);
+}
+
+function removeRow(button){
+
+    const row = button.parentElement.parentElement;
+
+    if(document.querySelectorAll("#tableBody tr").length > 1){
+
+        row.remove();
+
+    }
+}
+
+</script>
+
+</body>
+</html>
